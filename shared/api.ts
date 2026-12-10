@@ -1,4 +1,4 @@
-// Type Definitions (for server and web app)
+// Type Definitions (shared for server and web app)
 
 export interface Overview {
     hostname: string
