@@ -3,6 +3,7 @@
 export interface Overview {
     hostname: string
     os: string  // e.g., Ubuntu 24.04.1 LTS
+    kernel: string
     cpuModel: string
     uptimeSeconds: number
     loadAverage: [number, number, number] // 1, 5, and 15 minutes
