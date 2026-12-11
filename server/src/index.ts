@@ -3,6 +3,7 @@
 import express, { type NextFunction, type Request, type Response } from 'express'
 import { HOST, PORT } from './config'
 import { checkHost, requireAppHeader } from './guards'
+import { systemRouter } from './routes/system'
 
 const app = express()
 
@@ -11,6 +12,8 @@ const app = express()
 
 app.use(checkHost)
 app.use('/api', requireAppHeader)
+
+app.use('/api/system', systemRouter)
 
 app.get('/api/health', (_req, res) => {
     res.json({ ok: true })
