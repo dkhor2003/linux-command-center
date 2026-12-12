@@ -28,7 +28,7 @@ export function requireAppHeader(
     res: Response,
     next: NextFunction
 ) {
-    if (req.method !== 'GET' && req.get('X-Requsted-By') !== 'command-center') {
+    if (req.method !== 'GET' && req.get('X-Requested-By') !== 'command-center') {
         return res.status(403).json({ error: 'Missing X-Requested-By header' })
     }
     next()
