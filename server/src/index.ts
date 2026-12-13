@@ -5,6 +5,7 @@ import { HOST, PORT } from './config'
 import { checkHost, requireAppHeader } from './guards'
 import { systemRouter } from './routes/system'
 import { servicesRouter } from './routes/services'
+import { commandsRouter } from './routes/commands'
 
 const app = express()
 
@@ -14,12 +15,13 @@ const app = express()
 app.use(checkHost)
 app.use('/api', requireAppHeader)
 
-app.use('/api/system', systemRouter)
-app.use('/api/services', servicesRouter)
-
 app.get('/api/health', (_req, res) => {
     res.json({ ok: true })
 })
+
+app.use('/api/system', systemRouter)
+app.use('/api/services', servicesRouter)
+app.use('/api/commands', commandsRouter)
 
 // Unknown API paths get a 404 instead of the web app
 app.use('/api', (_req, res) => {
