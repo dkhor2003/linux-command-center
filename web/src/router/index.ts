@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import OverviewView fropm "@/views/OverviewView.vue"
+import OverviewView from "@/views/OverviewView.vue"
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
