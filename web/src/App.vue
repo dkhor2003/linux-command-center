@@ -1,85 +1,54 @@
-<script setup lang="ts">
-import { RouterLink, RouterView } from 'vue-router'
-import HelloWorld from './components/HelloWorld.vue'
-</script>
-
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="@/assets/logo.svg" width="125" height="125" />
+  <v-app>
+    <v-navigation-drawer permanent>
+      <v-list-item
+        title="Command Center"
+        subtitle="This machine"
+        prepend-icon="mdi-console"
+        class="py-4"
+      />
+      <v-divider/>
+      <v-list nav density="comfortable">
+        <v-list-item
+          v-for="item in NAV_ITEMS"
+          :key="item.name"
+          :to="{ name: item.name }"
+          :prepend-icon="item.icon"
+          :title="item.title"
+          exact
+        />
+      </v-list>
+    </v-navigation-drawer>
 
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
+    <v-app-bar flat border="b">
+      <v-app-bar-title>
+        {{ currentTitle }}
+      </v-app-bar-title>
+    </v-app-bar>
 
-      <nav>
-        <RouterLink to="/">Home</RouterLink>
-        <RouterLink to="/about">About</RouterLink>
-      </nav>
-    </div>
-  </header>
-
-  <RouterView />
+    <v-main>
+      <v-container fluid class="pa-6">
+        <RouterView />
+      </v-container>
+    </v-main>
+  </v-app>
 </template>
 
-<style scoped>
-header {
-  line-height: 1.5;
-  max-height: 100vh;
-}
+<script setup lang="ts">
+import { computed } from 'vue';
+import { RouterView, useRoute } from 'vue-router';
 
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
-}
+const NAV_ITEMS = [
+  { name: 'overview', title: 'Overview', icon: 'mdi-view-dashboard' },
+  { name: 'processes', title: 'Processes', icon: 'mdi-format-list-bulleted' },
+  { name: 'disks', title: 'Disks', icon: 'mdi-harddisk' },
+  { name: 'services', title: 'Services', icon: 'mdi-cog-play' },
+  { name: 'commands', title: 'Top Commands', icon: 'mdi-console-line' }
+]
 
-nav {
-  width: 100%;
-  font-size: 12px;
-  text-align: center;
-  margin-top: 2rem;
-}
+const route = useRoute()
 
-nav a.router-link-exact-active {
-  color: var(--color-text);
-}
-
-nav a.router-link-exact-active:hover {
-  background-color: transparent;
-}
-
-nav a {
-  display: inline-block;
-  padding: 0 1rem;
-  border-left: 1px solid var(--color-border);
-}
-
-nav a:first-of-type {
-  border: 0;
-}
-
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
-
-  .logo {
-    margin: 0 2rem 0 0;
-  }
-
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
-
-  nav {
-    text-align: left;
-    margin-left: -1rem;
-    font-size: 1rem;
-
-    padding: 1rem 0;
-    margin-top: 1rem;
-  }
-}
-</style>
+const currentTitle = computed(
+  () => NAV_ITEMS.find((item) => item.name === route.name)?.title ?? 'Command Center'
+)
+</script>
