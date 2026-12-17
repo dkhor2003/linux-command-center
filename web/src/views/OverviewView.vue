@@ -11,7 +11,7 @@
 
   <template v-else>
     <v-row>
-      <v-col cols="12" md="6", xl="3">
+      <v-col cols="12" md="6" xl="3">
         <MetricCard
           title="CPU"
           icon="mdi-cpu-64-bit"
