@@ -68,7 +68,6 @@ import { usePolling } from '@/composables/use-polling';
 import { formatBytes, usageColor } from '@/helpers/format';
 import Api from '@/services/api';
 import type { ProcessInfo } from '@shared/api';
-import process from 'node:process';
 
 const HEADERS = [
   { title: 'PID', key: 'pid', width: 90 },
