@@ -1,5 +1,7 @@
 // Server entry point
 
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import express, { type NextFunction, type Request, type Response } from 'express'
 import { HOST, PORT } from './config'
 import { checkHost, requireAppHeader } from './guards'
@@ -26,6 +28,13 @@ app.use('/api/commands', commandsRouter)
 // Unknown API paths get a 404 instead of the web app
 app.use('/api', (_req, res) => {
     res.status(404).json({ error: 'Not found' })
+})
+
+// serve the built web app from ../web/dist
+const webDist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../web/dist')
+app.use(express.static(webDist))
+app.get('/{*path}', (_req, res, next) => {
+    res.sendFile(path.join(webDist, 'index.html'), (error) => error && next())
 })
 
 // Any error thrown in a route ends up here as a JSON response
