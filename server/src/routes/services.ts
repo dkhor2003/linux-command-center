@@ -3,7 +3,6 @@ import { SERVICES, type ServiceConfig } from "../config";
 import { run } from "../lib/run";
 import { parseShow } from "../lib/systemctl";
 import type { ServiceAction, ServiceStatus } from "../../../shared/api";
-import { error } from "node:console";
 
 export const servicesRouter = Router()
 
